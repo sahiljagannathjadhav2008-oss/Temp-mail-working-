@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa">
+<title>SJ Temp Mail</title>
+<style>
+:root{--bg:#f7f8fa;--panel:#fff;--ink:#18212f;--muted:#758195;--line:#e7ebf0;--accent:#2563eb;--accent2:#1d4ed8;--soft:#eff6ff;--green:#16834a;--shadow:0 12px 35px rgba(20,35,60,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;transition:transform .15s,border-color .15s,background .15s}
+button:hover{border-color:#b9c9e3;background:#f9fbff}button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650}.primary:hover{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.ghost{background:transparent}.danger{color:#b42318}.wrap{max-width:980px;margin:auto;padding:28px 18px 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:#eaf1ff;color:var(--accent);display:grid;place-items:center;font-weight:900}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:5px 10px;background:#fff}
+.hero{text-align:center;margin:10px auto 24px;max-width:660px}.hero h1{font-size:clamp(28px,5vw,42px);letter-spacing:-1.5px;line-height:1.1;margin:0 0 12px}.hero p{margin:0;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.address-card{padding:22px;margin-bottom:18px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.address-row{display:flex;gap:10px;align-items:center}.address{font-size:clamp(16px,3.6vw,22px);font-weight:700;letter-spacing:-.5px;overflow-wrap:anywhere;flex:1;min-width:0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;margin-top:14px}.dot{width:8px;height:8px;border-radius:50%;background:#16a34a}.dot.busy{background:#e59b25}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}.toolbar h2{font-size:17px;margin:0}.toolbar-right{display:flex;gap:8px;align-items:center}
+.inbox{overflow:hidden}.mail-list{min-height:250px}.empty{min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;color:var(--muted)}.empty-icon{font-size:30px;margin-bottom:8px}.empty strong{color:var(--ink);font-size:15px}.empty p{margin:5px 0 0;font-size:13px}
+.mail{display:flex;align-items:flex-start;gap:13px;padding:16px 18px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}.mail:last-child{border-bottom:0}.mail:hover{background:#fafcff}.avatar{flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:#f0f4fa;color:#52647d;display:grid;place-items:center;font-weight:750}.mail-main{flex:1;min-width:0}.mail-top{display:flex;justify-content:space-between;gap:10px}.sender{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.time{color:var(--muted);font-size:12px;white-space:nowrap}.subject{font-weight:600;margin-top:3px}.snippet{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin:18px 0}.foot a{color:var(--accent);text-decoration:none}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.42);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.dialog{width:min(680px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 25px 80px #0f172a33}.dialog-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.dialog-head h3{margin:0;font-size:18px}.dialog-body{padding:20px}.meta{font-size:13px;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}.bodytext{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,SFMono-Regular,monospace;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:15px;max-height:48vh;overflow:auto}.otp{background:#effaf3;border:1px solid #ccebd7;border-radius:12px;padding:12px 14px;margin-bottom:14px;color:#146c3b;display:flex;justify-content:space-between;gap:10px;align-items:center}.otp b{font-size:22px;letter-spacing:2px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#172033;color:white;padding:10px 15px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+.small{font-size:12px;color:var(--muted)}.switch{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.switch input{accent-color:var(--accent)}
+@media(max-width:600px){.wrap{padding:18px 12px 35px}header{margin-bottom:24px}.address-card{padding:17px}.address-row{align-items:stretch;flex-direction:column}.address{padding:4px 0}.actions button{flex:1}.toolbar{padding:14px}.toolbar-right button{padding:8px 10px}.mail{padding:14px}.tag{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">SJ</div><span>SJ Temp Mail</span></div><span class="tag">Temporary inbox · Receive only</span></header>
+<section class="hero"><h1>A cleaner way to receive mail.</h1><p>Create a temporary email address and receive messages right here. No personal inbox needed.</p></section>
+<section class="card address-card">
+  <div class="eyebrow">Your temporary email address</div>
+  <div class="address-row"><div class="address" id="address">Create an inbox to get started</div><button id="copyBtn" disabled>Copy address</button></div>
+  <div class="actions"><button class="primary" id="newBtn">＋ Generate email</button><button id="refreshBtn" disabled>↻ Refresh inbox</button><button class="ghost danger" id="deleteBtn" disabled>Delete inbox</button></div>
+  <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Ready to create a temporary inbox</span><span id="lastUpdated"></span></div>
+</section>
+<section class="card inbox">
+  <div class="toolbar"><h2>Inbox <span id="count" class="small">(0)</span></h2><div class="toolbar-right"><label class="switch"><input id="autoToggle" type="checkbox" checked> Auto refresh</label></div></div>
+  <div class="mail-list" id="mailList"><div class="empty"><div class="empty-icon">✉</div><strong>Your inbox is empty</strong><p>Generate an address, then incoming emails will appear here.</p></div></div>
+</section>
+<div class="foot">Powered by <a href="https://dummyinbox.com/api" target="_blank" rel="noopener">DummyInbox API</a> · Emails are receive-only and messages are retained for up to 48 hours. <br><b>Privacy:</b> Anyone who knows your address may be able to read its inbox. Do not use it for sensitive accounts, banking, or personal information.</div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalSubject"><div class="dialog"><div class="dialog-head"><div><h3 id="modalSubject">Email</h3><div class="small" id="modalDate"></div></div><button id="closeModal" aria-label="Close">✕</button></div><div class="dialog-body"><div class="meta" id="modalMeta"></div><div id="otpBox"></div><div class="bodytext" id="modalText"></div><p class="small" id="attachmentInfo"></p></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+  const API = 'https://dummyinbox.com/api/v1';
+  const $ = id => document.getElementById(id);
+  let address = localStorage.getItem('sj_temp_address') || '';
+  let messages = [];
+  let busy = false;
+  let timer = null;
+  let lastSeen = '';
+  const setStatus = (text, busyState=false) => { $('statusText').textContent=text; $('statusDot').classList.toggle('busy',busyState); };
+  const toast = text => { $('toast').textContent=text; $('toast').classList.add('show'); setTimeout(()=>$('toast').classList.remove('show'),2200); };
+  async function request(path, options={}) {
+    const response = await fetch(API + path, { ...options, headers: {'Accept':'application/json', ...(options.headers||{})} });
+    let data={}; try { data=await response.json(); } catch {}
+    if(!response.ok) throw new Error(data.error || `API error (${response.status})`);
+    return data;
+  }
+  function syncControls(){
+    $('address').textContent=address || 'Create an inbox to get started';
+    ['copyBtn','refreshBtn','deleteBtn'].forEach(id=>$(id).disabled=!address);
+    $('count').textContent=`(${messages.length})`;
+  }
+  function esc(value=''){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function fmt(date){const d=new Date(date);return isNaN(d)?'':d.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+  function render(){
+    syncControls();
+    if(!messages.length){$('mailList').innerHTML='<div class="empty"><div class="empty-icon">✉</div><strong>Your inbox is empty</strong><p>Waiting for incoming messages…</p></div>';return;}
+    $('mailList').innerHTML=messages.map(m=>`<div class="mail" data-id="${esc(m.id)}" tabindex="0" role="button"><div class="avatar">${esc((m.fromName||m.from||'?').trim().charAt(0).toUpperCase())}</div><div class="mail-main"><div class="mail-top"><div class="sender">${esc(m.fromName||m.from||'Unknown sender')}</div><div class="time">${esc(fmt(m.receivedAt))}</div></div><div class="subject">${esc(m.subject||'(No subject)')}</div><div class="snippet">${esc(m.snippet||'')}</div></div></div>`).join('');
+    document.querySelectorAll('.mail').forEach(el=>{el.addEventListener('click',()=>openMessage(el.dataset.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMessage(el.dataset.id)}})});
+  }
+  async function createInbox(){
+    if(busy)return; busy=true; $('newBtn').disabled=true; setStatus('Creating your email address…',true);
+    try{
+      const data=await request('/inboxes',{method:'POST'});
+      if(!data.address) throw new Error('API did not return an email address.');
+      address=data.address; messages=[]; localStorage.setItem('sj_temp_address',address); lastSeen='';
+      render(); setStatus('Inbox active · waiting for new messages'); $('lastUpdated').textContent='';
+      await refreshInbox(); toast('New email address created');
+    }catch(e){setStatus(e.message);toast(e.message);}
+    finally{busy=false;$('newBtn').disabled=false;}
+  }
+  async function refreshInbox(silent=false){
+    if(!address||busy)return;
+    busy=true; if(!silent)setStatus('Checking for new messages…',true);
+    try{
+      const data=await request(`/inboxes/${encodeURIComponent(address)}/messages?limit=50`);
+      messages=Array.isArray(data.messages)?data.messages:[];
+      const newest=messages[0]?.id||'';
+      if(lastSeen && newest && newest!==lastSeen && silent) toast('New email received');
+      if(newest)lastSeen=newest;
+      render(); setStatus(messages.length?`${messages.length} message${messages.length===1?'':'s'} received`:'Inbox active · no messages yet');
+      $('lastUpdated').textContent='· Updated '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+    }catch(e){setStatus(e.message);if(!silent)toast(e.message);}
+    finally{busy=false;}
+  }
+  async function openMessage(id){
+    try{
+      const data=await request(`/inboxes/${encodeURIComponent(address)}/messages/${encodeURIComponent(id)}`);
+      const m=data.message||{};
+      $('modalSubject').textContent=m.subject||'(No subject)';
+      $('modalDate').textContent=fmt(m.receivedAt);
+      $('modalMeta').textContent=`From: ${m.fromName?m.fromName+' ':''}${m.from||'Unknown'} · To: ${(m.to||[]).join(', ')}`;
+      const body=m.text || (m.html ? m.html.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ') : 'This email has no readable text body.');
+      $('modalText').textContent=body;
+      const code=(body.match(/\b\d{4,8}\b/)||[])[0];
+      $('otpBox').innerHTML=code?`<div class="otp"><div><div class="small">Possible verification code</div><b>${esc(code)}</b></div><button id="copyOtp">Copy code</button></div>`:'';
+      if(code)$('copyOtp').addEventListener('click',()=>copy(code));
+      $('attachmentInfo').textContent=m.attachments?.length?`${m.attachments.length} attachment(s): `+m.attachments.map(a=>a.filename).join(', '):'';
+      $('modal').classList.add('show');
+    }catch(e){toast(e.message);}
+  }
+  async function copy(value){try{await navigator.clipboard.writeText(value);toast('Copied to clipboard');}catch{const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Copied to clipboard');}}
+  async function deleteInbox(){
+    if(!address)return;
+    if(!confirm('Remove this address from this page? The API does not provide inbox deletion.'))return;
+    address='';messages=[];lastSeen='';localStorage.removeItem('sj_temp_address');render();setStatus('Inbox cleared from this browser');toast('Address removed locally');
+  }
+  $('newBtn').addEventListener('click',createInbox);
+  $('copyBtn').addEventListener('click',()=>address&&copy(address));
+  $('refreshBtn').addEventListener('click',()=>refreshInbox(false));
+  $('deleteBtn').addEventListener('click',deleteInbox);
+  $('closeModal').addEventListener('click',()=>$('modal').classList.remove('show'));
+  $('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('show')});
+  $('autoToggle').addEventListener('change',e=>{if(e.target.checked){if(timer)clearInterval(timer);timer=setInterval(()=>refreshInbox(true),15000);toast('Auto refresh enabled');}else{if(timer)clearInterval(timer);timer=null;toast('Auto refresh paused');}});
+  if(address){setStatus('Restoring your previous inbox…',true);refreshInbox(false);}
+  timer=setInterval(()=>{if($('autoToggle').checked)refreshInbox(true)},15000);
+  syncControls();
+})();
+</script>
+</body>
+</html>
